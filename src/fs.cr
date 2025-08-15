@@ -5,6 +5,7 @@ require "http"
 require "option_parser"
 require "yaml"
 require "logger"
+require "mime"
 
 # Class for reading configuration information from fs.yml.
 
@@ -95,6 +96,9 @@ class Server
     @server = uninitialized HTTP::Server
   end
 
+  # This gets called if HTTP::StaticFileHandler can't find a file.
+  # The most common case is a directory path, in which case
+  # we look for index.html in that directory.
   def process_request(context : HTTP::Server::Context)
     request = context.request
     request_path = request.path
@@ -107,7 +111,7 @@ class Server
       path = File.join(path, "index.html")
     end
     if File.exists?(path)
-      content_type = `file -b --mime-type #{path}`.strip
+      content_type = MIME.from_filename(path)
       context.response.content_type = content_type
       MyLog.info "Serving #{path}, content type #{content_type}"
       File.open(path) { |file| IO.copy(file, context.response) }
