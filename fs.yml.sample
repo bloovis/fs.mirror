@@ -1,0 +1,11 @@
+---
+# The following parameters are required.
+root: /var/www/html
+port: 8083
+host: 127.0.0.1
+# The following parameters are optional.
+#sslport: 8453
+#key: /etc/letsencrypt/live/www.example.com/privkey.pem
+#cert: /etc/letsencrypt/live/www.example.com/fullchain.pem
+log: ./fs.log
+loglevel: ERROR
